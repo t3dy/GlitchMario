@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlitchMario — Accidental Glitch Art from NES Music Extraction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-glitch" aria-hidden="true">GLITCH</div>
+  <h1>GlitchMario</h1>
+  <p class="hero-sub">How a quest to perfectly reproduce the Super Mario Bros. Overworld Theme from raw NES hardware data became a catalog of spectacular failures, accidental glitch art, and hard-won signal processing lessons.</p>
+  <p class="hero-meta">100 events &middot; 17 blunders &middot; 5 days &middot; 1 game that still isn't perfect</p>
+  <nav class="hero-nav">
+    <a href="#timeline">Project Timeline</a>
+    <a href="#nes-history">NES Music History</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#audit">Fidelity Audit</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ========== FIDELITY AUDIT ========== -->
+<section id="audit" class="section">
+  <h2>Fidelity Audit: How Much of Mario's Music Survives Translation?</h2>
+  <p class="section-intro">The Mesen emulator captures 30,362 APU register changes across 21 parameters over 9,496 frames of Super Mario Bros. gameplay. Here's how much of that musical data reaches your ears.</p>
+  <div class="audit-grid">
+    <div class="audit-card score-high"><div class="audit-pct">98%</div><div class="audit-label">Pitch</div><div class="audit-detail">Quantized to nearest semitone. Max error: 50 cents. No pitch bend for NES detuning.</div></div>
+    <div class="audit-card score-high"><div class="audit-pct">100%</div><div class="audit-label">Pulse Duty</div><div class="audit-detail">Round-trip verified: 0-3 to 16/32/64/96 to 0-3. Lossless.</div></div>
+    <div class="audit-card score-high"><div class="audit-pct">95%</div><div class="audit-label">Pulse Volume</div><div class="audit-detail">CC11 maps 16 NES levels to 128 MIDI values. Missing: final CC11=0 before note-off.</div></div>
+    <div class="audit-card score-mid"><div class="audit-pct">94%</div><div class="audit-label">Timing</div><div class="audit-detail">16 ticks/frame vs true 17.1. Consistent 6.4% compression. Entire song is slightly fast.</div></div>
+    <div class="audit-card score-mid"><div class="audit-pct">70%</div><div class="audit-label">Triangle Gating</div><div class="audit-detail">Linear counter has 27 distinct values for sub-frame articulation. Collapsed to boolean on/off.</div></div>
+    <div class="audit-card score-low"><div class="audit-pct">50%</div><div class="audit-label">Noise Timbre</div><div class="audit-detail">7 distinct period values collapsed to 4 GM drums. Mode bit (metallic/white) dropped entirely.</div></div>
+    <div class="audit-card score-low"><div class="audit-pct">30%</div><div class="audit-label">Noise Envelope</div><div class="audit-detail">2,545 per-frame volume changes reduced to a single attack velocity. Synthetic decay replaces ground truth.</div></div>
+    <div class="audit-card score-na"><div class="audit-pct">N/A</div><div class="audit-label">DPCM</div><div class="audit-detail">Not active in Mario Overworld. All 4 registers written once at init, never change.</div></div>
+  </div>
+</section>
+
+<!-- ========== FILTER BAR ========== -->
+<section id="timeline" class="section">
+  <h2>Project Timeline: 100 Events in 5 Days</h2>
+  <p class="section-intro">Every milestone, every blunder, every discovery, and every hard-won rule from the quest to extract Mario's overworld theme from raw NES hardware data. Click any card for the full story.</p>
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="milestone">Milestones</button>
+    <button class="filter-btn" data-filter="blunder">Blunders</button>
+    <button class="filter-btn" data-filter="discovery">Discoveries</button>
+    <button class="filter-btn" data-filter="architecture">Architecture</button>
+    <button class="filter-btn" data-filter="rule">Rules</button>
+    <button class="filter-btn" data-filter="glitch">Glitch Art</button>
+    <button class="filter-btn" data-filter="narrative">Narrative</button>
+  </div>
+  <div class="day-filter">
+    <button class="day-btn active" data-day="all">All Days</button>
+    <button class="day-btn" data-day="1">Day 1</button>
+    <button class="day-btn" data-day="2">Day 2</button>
+    <button class="day-btn" data-day="3">Day 3</button>
+    <button class="day-btn" data-day="4">Day 4</button>
+    <button class="day-btn" data-day="5">Day 5</button>
+  </div>
+  <div id="cards-container" class="cards-grid"></div>
+</section>
+
+<!-- ========== NES HISTORY ========== -->
+<section id="nes-history" class="section">
+  <h2>30 Milestones in NES ROM Hacking, Emulation &amp; Music</h2>
+  <p class="section-intro">The GlitchMario project stands on decades of work by hardware hackers, emulator authors, and chiptune composers. Here are the events that made it possible.</p>
+  <div id="history-timeline" class="history-grid"></div>
+</section>
+
+<!-- ========== GLOSSARY ========== -->
+<section id="glossary" class="section">
+  <h2>Glossary: Every Technical Term, Defined</h2>
+  <p class="section-intro">NES audio lives at the intersection of hardware engineering, signal processing, music theory, and retro game development. Here's every term used in the project, with both its general definition and its specific application to GlitchMario.</p>
+  <div class="glossary-search">
+    <input type="text" id="glossary-filter" placeholder="Search terms...">
+  </div>
+  <div id="glossary-container" class="glossary-grid"></div>
+</section>
+
+</main>
+
+<footer>
+  <p>GlitchMario &middot; <a href="https://github.com/t3dy/GlitchMario">GitHub</a> &middot; Built with accidental glitch art and deliberate stubbornness</p>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
